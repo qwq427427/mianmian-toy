@@ -6,12 +6,13 @@
 >
 > **合成演示数据，非真实用户记录** · 无需注册 · 无需 API Key · 不联网 · 不上传 · 无埋点。
 
-当前状态：**本地构建 + 自动化测试完成**；公开 HTTPS 链接待部署（GitHub Pages 步骤见下），B 站 Toy 提交待你账号操作。
+当前状态：**已上线** → **https://mianmian-toy.netlify.app/**（Netlify，公开；已用 390×844 / 1280×800 公网实测）。GitHub 仓库 [github.com/qwq427427/mianmian-toy](https://github.com/qwq427427/mianmian-toy) 已推送，Pages 已设为 `main / (root)`，但首次构建在 GitHub Actions 里排队卡住，`https://qwq427427.github.io/mianmian-toy/` 暂时是 404（恢复后可作镜像）。B 站 Toy 提交待你账号操作。
 
 ---
 
 ## 快速体验
 
+- **线上（当前可用）**：<https://mianmian-toy.netlify.app/>
 - 直接双击 `index.html`（已验证 `file://` 下可用；字体、图片全部本地加载）。
 - 或者在本目录起一个静态服务器：
 
@@ -141,9 +142,21 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
   - 无外网请求、无 4xx/5xx、无 console 错误；`file://` 双击可玩；`prefers-reduced-motion` 下交互正常；
   - 源码无 Key、无 fetch/XHR/WebSocket/localStorage/sessionStorage，合规文案齐全。
 
-> 以上是本地无头浏览器验证；真机（HONOR/OPPO 手机浏览器、B 站内置 WebView）实测要在部署后做，见文末待办。
+> 以上是本地无头浏览器验证。
+>
+> **公网实测（2026-12-31 凌晨）**：在 `https://mianmian-toy.netlify.app/` 上用无头 Edge 实跑 390×844 与 1280×800：状态 200、两个字体子集与图片正常加载、3 标签/下划线/摘要正确、点掉「不想回消息」后编号重排且摘要同步、保存弹层正常、无外网请求、无 console 错误、无 4xx。旧随机地址 `regal-belekoy-e58c10.netlify.app` 已改名为 `mianmian-toy.netlify.app`（旧地址已失效）。实测时 HONOR/OPPO 未连接 ADB，真机与 B 站内置 WebView 尚未实测。
 
 ## 部署到 GitHub Pages（无需命令行）
+
+> **当前部署状态（2026-12-31 02:xx）**：仓库 `qwq427427/mianmian-toy` 已创建并推送（commit `026d335`，Public），Pages 已配置为 `Deploy from a branch → main → / (root)`。但 GitHub 的 `pages build and deployment` 工作流从 02:06 起一直卡在 **queued**（已试过取消并 Re-run all jobs，仍排队）；`https://qwq427427.github.io/mianmian-toy/` 目前返回 404（GitHub Pages「Site not found」）。这是 GitHub 侧的 Actions 排队问题，不是仓库内容或 Pages 配置问题。**当前公开可用链接用 Netlify**（见下）；GitHub Pages 构建一旦成功，二者内容一致、可互为镜像。下面步骤保留给以后重做/换账号参考。
+
+## 线上地址（Netlify）
+
+- **公开地址**：<https://mianmian-toy.netlify.app/>
+- 部署方式：Netlify Drop 上传 `眠眠手记-Toy演示-可上传.zip`；站点已用你的 Netlify 账号（GitHub 登录 `qwq427427`）持有，并设为 **Public**。
+- 更新：登录 Netlify → 项目 `mianmian-toy` → 重新上传新 zip；或把 Netlify 连到 GitHub 仓库 `qwq427427/mianmian-toy` 自动部署（可选）。
+- 旧随机地址 `regal-belekoy-e58c10.netlify.app` 已更名为 `mianmian-toy.netlify.app`，旧地址不再使用。
+
 
 1. **注册 / 登录 GitHub**：<https://github.com/signup>（免费、无需信用卡，邮箱验证即可；用户名会出现在网址里）。
 2. 右上角 `+` → **New repository**：仓库名如 `mianmian-toy`，选 **Public** → **Create repository**。
@@ -198,12 +211,13 @@ git push -u origin main
 已完成：
 
 - 单页 Demo、数据/逻辑、视觉、响应式、无障碍、键盘操作、保存反馈、恢复、摘要手动保留。
-- 自动化测试：逻辑 13 项 + 浏览器 16 组；截图 7 张；README、B 站文案、交接文档同步；可上传文件夹与 zip。
+- 自动化测试：逻辑 13 项 + 浏览器 16 组；公网实测 390×844 / 1280×800；截图 7 张；README、B 站文案、交接文档同步；可上传文件夹与 zip。
+- 2026-12-31 凌晨：创建 GitHub 公开仓库 `qwq427427/mianmian-toy` 并推送；配置 Pages（main / root）；因 Actions 排队卡住，改用 Netlify 上线：**https://mianmian-toy.netlify.app/**（公开，已实测）。
 - 交接文档第 3 节示例数据改为成片版；第 5 节补注 App 实际行为差异；新增第 12 节落地记录。
 
-待你 / 待上线：
+待你 / 待办：
 
-1. **GitHub 注册 + 建仓库 + 上传**（我无法替你收邮箱验证码；可以开浏览器陪你一步步做）。发布后把链接发我，我可以帮你在 HONOR/OPPO 上实测 B 站内置浏览器打开效果。
-2. **B 站 Toy 提交**：用 `B站Toy-提交文案.md` 里的名称/简介/封面建议/链接，在创作中心提交。
-3. **视频简介 + 评论区置顶**补上体验链接与钩子（成片不用重渲，只改简介/置顶即可）。
-4. 可选：我可以用桌面首屏截图再压一张符合 B 站 Toy 封面尺寸的封面图。
+1. **B 站 Toy 提交**：用 `B站Toy-提交文案.md` 里的名称（已填好体验链接）/简介/封面建议，在创作中心提交。
+2. **视频简介 + 评论区置顶**补上 `https://mianmian-toy.netlify.app/` 与钩子（成片不用重渲，只改简介/置顶）。
+3. 可选：做一张符合 B 站 Toy 封面尺寸的封面图。
+4. GitHub Pages 仍在排队；如果它之后构建成功，`https://qwq427427.github.io/mianmian-toy/` 可作镜像。真机 HONOR/OPPO 与 B 站内置 WebView 待设备连接后实测。
