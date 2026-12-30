@@ -138,25 +138,25 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
   - 手动摘要保留/恢复自动/同值视为未改/清空视为手动；
   - 保存弹层文案、Esc/背景/按钮关闭、焦点圈定与归还、打开弹层时收起 toast；
   - 取消动画途中点恢复不被回写；键盘 Tab + Enter 操作；
-  - 无横向滚动；390×844 与 1280×800 **整页首屏可见**、保存按钮不被底栏遮住；标签热区 ≥44px；
+  - 无横向滚动；本地/GitHub Pages 版 390×844 与 1280×800 **整页首屏可见**；保存按钮不被底栏遮住；标签热区 ≥44px；
   - 无外网请求、无 4xx/5xx、无 console 错误；`file://` 双击可玩；`prefers-reduced-motion` 下交互正常；
   - 源码无 Key、无 fetch/XHR/WebSocket/localStorage/sessionStorage，合规文案齐全。
 
 > 以上是本地无头浏览器验证。
 >
-> **公网实测（2026-12-31 凌晨）**：在 `https://mianmian-toy.netlify.app/` 上用无头 Edge 实跑 390×844 与 1280×800：状态 200、两个字体子集与图片正常加载、3 标签/下划线/摘要正确、点掉「不想回消息」后编号重排且摘要同步、保存弹层正常、无外网请求、无 console 错误、无 4xx。旧随机地址 `regal-belekoy-e58c10.netlify.app` 已改名为 `mianmian-toy.netlify.app`（旧地址已失效）。实测时 HONOR/OPPO 未连接 ADB，真机与 B 站内置 WebView 尚未实测。
-
-## 部署到 GitHub Pages（无需命令行）
-
-> **当前部署状态（2026-12-31 02:xx）**：仓库 `qwq427427/mianmian-toy` 已创建并推送（commit `026d335`，Public），Pages 已配置为 `Deploy from a branch → main → / (root)`。但 GitHub 的 `pages build and deployment` 工作流从 02:06 起一直卡在 **queued**（已试过取消并 Re-run all jobs，仍排队）；`https://qwq427427.github.io/mianmian-toy/` 目前返回 404（GitHub Pages「Site not found」）。这是 GitHub 侧的 Actions 排队问题，不是仓库内容或 Pages 配置问题。**当前公开可用链接用 Netlify**（见下）；GitHub Pages 构建一旦成功，二者内容一致、可互为镜像。下面步骤保留给以后重做/换账号参考。
+> **公网实测（2026-12-31 凌晨，含徽标避让版）**：在 `https://mianmian-toy.netlify.app/` 上用无头 Edge 实跑 390×844 与 1280×800：状态 200、两个字体子集与图片正常加载、3 标签/下划线/摘要正确、点掉「不想回消息」后编号重排且摘要同步、保存弹层正常、无 console 错误、无 4xx。Netlify 免费站会注入固定的 `#nl-badge-frame` 徽标（197×64，第三方 iframe）；实测页面已加上 `has-host-badge`，徽标与 `.disc-main` / `.disc-meta` / `.disc-pill` / `#saveBtn` 均不相交；390×844 下「保存」仍在首屏、免责条文字完整（底部「1 2 3」玩法条需轻微滚动才能看到）；1280×800 仍首屏完整。旧随机地址 `regal-belekoy-e58c10.netlify.app` 已改名为 `mianmian-toy.netlify.app`（旧地址已失效）。实测时 HONOR/OPPO 未连接 ADB，真机与 B 站内置 WebView 尚未实测。
 
 ## 线上地址（Netlify）
 
 - **公开地址**：<https://mianmian-toy.netlify.app/>
 - 部署方式：Netlify Drop 上传 `眠眠手记-Toy演示-可上传.zip`；站点已用你的 Netlify 账号（GitHub 登录 `qwq427427`）持有，并设为 **Public**。
-- 更新：登录 Netlify → 项目 `mianmian-toy` → 重新上传新 zip；或把 Netlify 连到 GitHub 仓库 `qwq427427/mianmian-toy` 自动部署（可选）。
+- 更新：登录 Netlify → 项目 `mianmian-toy` → 「丢弃文件以部署」区域重新上传新 zip（会作为新版本立即上线，URL 不变）；或把 Netlify 连到 GitHub 仓库 `qwq427427/mianmian-toy` 自动部署（可选）。
 - 旧随机地址 `regal-belekoy-e58c10.netlify.app` 已更名为 `mianmian-toy.netlify.app`，旧地址不再使用。
+- **免费版徽标**：Netlify 免费站在右下角注入固定的「Powered by Netlify」徽标（197×64 iframe），免费计划无法关闭。页面检测到 `#nl-badge-frame` 时给 `<html>` 加 `has-host-badge`，在底部免责条预留 64px 空位（宽屏则在右侧留 212px），**不隐藏、不修改徽标**，只避免它压住免责条文字；本地/GitHub Pages 无徽标时布局不变。390×844 下核心内容与「保存」仍在首屏，底部「1 2 3」玩法条需轻微滚动；1280×800 仍首屏完整。
 
+## 部署到 GitHub Pages（无需命令行）
+
+> **当前部署状态（2026-12-31 02:xx）**：仓库 `qwq427427/mianmian-toy` 已创建并推送（Public），Pages 已配置为 `Deploy from a branch → main → / (root)`。但 GitHub 的 `pages build and deployment` 工作流从 02:06 起一直卡在 **queued**（已试过取消并 Re-run all jobs，仍排队）；`https://qwq427427.github.io/mianmian-toy/` 目前返回 404（GitHub Pages「Site not found」）。这是 GitHub 侧的 Actions 排队问题，不是仓库内容或 Pages 配置问题。**当前公开可用链接用 Netlify**（见上）；GitHub Pages 构建一旦成功，二者内容基本一致（GitHub Pages 无平台徽标），可互为镜像。下面步骤保留给以后重做/换账号参考。
 
 1. **注册 / 登录 GitHub**：<https://github.com/signup>（免费、无需信用卡，邮箱验证即可；用户名会出现在网址里）。
 2. 右上角 `+` → **New repository**：仓库名如 `mianmian-toy`，选 **Public** → **Create repository**。
@@ -202,7 +202,7 @@ git push -u origin main
 - **宣纸底纹**：来自 `眠眠手记宣传片_宣纸/public/tex/paper.png`（1920×1080 PNG，1.95MB）→ 复制到本 Demo 后压缩为 `assets/img/paper.jpg`（1600×900 JPEG q82，86,858 B）。原图未改。
 - **大肥鱼 X061**（问号款，与视频开场/第 4 镜一致）：原 `public/char/X061.png`（850×850 RGBA，802KB）→ `X061.webp`（420×420，47,174 B，主用）/ `X061.png`（211,648 B，`<picture>` 回退）/ `X061_small.png`（120×120，25,155 B，页头小头像）。原图未改。
 - **字体**：原 `NotoSansSC-VF.ttf`（17.77MB）与 `NotoSerifSC-VF.ttf`（25.13MB）**不直接加载**；用 fontTools 按页面实际用字裁剪并转 woff2：`NotoSansSC-subset.woff2` 104,420 B、`NotoSerifSC-subset.woff2` 23,544 B。用户手动输入的新字会回退到系统中文/衬线字体。许可为 **SIL OFL 1.1**，全文与来源见 `assets/fonts/OFL-*.txt`。
-- **首屏资源**：实测约 **338KB**（346,373 字节：字体子集 + 压缩图片 + HTML/CSS/JS + favicon），无任何 CDN/外链；运行时不发网络请求。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。
+- **首屏资源**：页面自身实测约 **338KB**（346,373 字节：字体子集 + 压缩图片 + HTML/CSS/JS + favicon），无任何 CDN/外链、运行时不发网络请求。Netlify 免费站还会由平台额外注入一个第三方徽标 iframe（197×64，固定右下角），不是页面代码/资源。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。
 - **浏览器支持**：现代手机浏览器（WebP、CSS 变量、`dvh`、`:focus-visible`）；Android 12 / iOS 15+ 没问题。无 IE 兼容。
 - **无个人数据**：全部演示数据为合成；无真实聊天、病历、姓名、药名、余额、流水、Key。
 
@@ -211,8 +211,8 @@ git push -u origin main
 已完成：
 
 - 单页 Demo、数据/逻辑、视觉、响应式、无障碍、键盘操作、保存反馈、恢复、摘要手动保留。
-- 自动化测试：逻辑 13 项 + 浏览器 16 组；公网实测 390×844 / 1280×800；截图 7 张；README、B 站文案、交接文档同步；可上传文件夹与 zip。
-- 2026-12-31 凌晨：创建 GitHub 公开仓库 `qwq427427/mianmian-toy` 并推送；配置 Pages（main / root）；因 Actions 排队卡住，改用 Netlify 上线：**https://mianmian-toy.netlify.app/**（公开，已实测）。
+- 自动化测试：逻辑 13 项 + 浏览器 16 组；公网实测 390×844 / 1280×800（含 Netlify 徽标避让检查）；截图 7 张；README、B 站文案、交接文档同步；可上传文件夹与 zip。
+- 2026-12-31 凌晨：创建 GitHub 公开仓库 `qwq427427/mianmian-toy` 并推送；配置 Pages（main / root）；因 Actions 排队卡住，改用 Netlify 上线：**https://mianmian-toy.netlify.app/**（公开，已实测）。Netlify 免费站强制注入的「Powered by Netlify」徽标已在页面里预留空位，不遮挡免责条。
 - 交接文档第 3 节示例数据改为成片版；第 5 节补注 App 实际行为差异；新增第 12 节落地记录。
 
 待你 / 待办：

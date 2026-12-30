@@ -368,6 +368,33 @@
 
   /* ---------------- 初始化 ---------------- */
 
+  /* 宿主徽标占位（例如 Netlify 免费站在右下角注入的 197×64「Powered by Netlify」）。
+   * 只检测它是否存在，给 <html> 加 has-host-badge 让 CSS 预留空位，
+   * 避免压住底部免责条；不隐藏也不修改第三方徽标。本地/GitHub Pages 无此元素则不生效。 */
+  function watchHostBadge() {
+    var root = document.documentElement;
+    function mark() {
+      if (document.getElementById('nl-badge-frame')) {
+        root.classList.add('has-host-badge');
+        return true;
+      }
+      return false;
+    }
+    if (mark()) return;
+    if (typeof MutationObserver !== 'function') {
+      window.setTimeout(mark, 1500);
+      return;
+    }
+    var observer = new MutationObserver(function () {
+      if (mark()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    window.setTimeout(function () {
+      mark();
+      observer.disconnect();
+    }, 6000);
+  }
+
   function init() {
     // 逐字核对：假证据/无证据标签不出现（与 App 解析规则一致）
     state.allTags = Logic.sanitizeTags(DATA.messages, DATA.tags);
@@ -395,6 +422,7 @@
       }
     });
 
+    watchHostBadge();
     document.documentElement.dataset.toyReady = '1';
   }
 

@@ -7,7 +7,7 @@
 
 - **名称**：`眠眠手记 · 可核对的状态记录预览`
 - **一句话钩子**：`哪个标签你最不认？点掉试试，编号会自己重排。`
-- **体验链接**：`https://mianmian-toy.netlify.app/`（已公开可用；GitHub Pages 镜像 `https://qwq427427.github.io/mianmian-toy/` 构建排队中，暂未生效）
+- **体验链接**：`https://mianmian-toy.netlify.app/`（已公开可用；Netlify 免费站右下角会显示「Powered by Netlify」徽标，页面已预留空位不遮挡免责条；GitHub Pages 镜像 `https://qwq427427.github.io/mianmian-toy/` 构建排队中，暂未生效）
 - **封面（建议）**：用 `screenshots/01-mobile-390-initial.png` 或 `screenshots/10-desktop-1280-initial.png` 作底图；主标题「点掉不认同的标签，编号会自己重排」，副标「眠眠手记 · 可核对的状态记录预览」，角落保留「演示数据 · 参考，不是诊断」。尺寸按 B 站 Toy 表单要求（目前未做，可让我补一张）。
 
 ## 2. 简介（可直接粘贴，按表单长度删减）
