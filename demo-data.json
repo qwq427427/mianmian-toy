@@ -1,0 +1,30 @@
+{
+  "id": "demo-2026-12-30",
+  "convTitle": "让ta帮你记录状态 · 临时话题",
+  "summary": "最近情绪偏低，睡眠变浅、夜间醒来多次；不太想回消息。",
+  "messages": [
+    { "ts": "20:14", "text": "这两天有点提不起劲" },
+    { "ts": "20:15", "text": "昨晚醒了好几次，早上有点没力气" },
+    { "ts": "20:16", "text": "不太想回消息" }
+  ],
+  "tags": [
+    {
+      "label": "情绪低落",
+      "category": "emotion",
+      "number": 1,
+      "evidence": [{ "msg": 0, "quote": "提不起劲" }]
+    },
+    {
+      "label": "睡不好",
+      "category": "condition",
+      "number": 2,
+      "evidence": [{ "msg": 1, "quote": "昨晚醒了好几次" }]
+    },
+    {
+      "label": "不想回消息",
+      "category": "condition",
+      "number": 3,
+      "evidence": [{ "msg": 2, "quote": "不太想回消息" }]
+    }
+  ]
+}

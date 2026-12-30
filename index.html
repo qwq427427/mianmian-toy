@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE8D8">
+  <meta name="color-scheme" content="light">
+  <title>眠眠手记 · 可核对的状态记录预览</title>
+  <meta name="description" content="点掉不认同的 AI 标签，下划线和编号一起消失、自动重排。眠眠手记 Bilibili Toy 交互演示：合成演示数据，无需注册、无需 API Key、不联网、不上传。">
+  <meta property="og:title" content="眠眠手记 · 可核对的状态记录预览">
+  <meta property="og:description" content="哪个标签你最不认？点掉试试，编号会自己重排。演示数据，非真实用户记录。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="toy.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-fish" src="assets/img/X061_small.png" alt="" width="40" height="40" decoding="async">
+      <span class="brand-badge">眠眠手记</span>
+      <span class="brand-tag">把今天轻轻记下来</span>
+    </div>
+    <span class="masthead-note">交互演示 · 演示数据</span>
+  </header>
+
+  <main class="stage">
+    <aside class="mascot" aria-hidden="true">
+      <picture>
+        <source srcset="assets/img/X061.webp" type="image/webp">
+        <img src="assets/img/X061.png" alt="" width="250" height="250" decoding="async">
+      </picture>
+      <span class="mascot-bubble">点掉不认同的标签试试～</span>
+    </aside>
+
+    <section class="sheet" aria-labelledby="page-title">
+      <div class="sheet-top">
+        <div class="crumb">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>整理成记录 · 先预览</span>
+        </div>
+        <span class="draft-chip">可编辑草稿</span>
+      </div>
+
+      <div class="title-row">
+        <h1 id="page-title">整理成记录</h1>
+        <button id="resetBtn" class="reset-btn" type="button" aria-label="恢复演示初始状态">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.7-6.4"/><path d="M3 4.5V9h4.5"/></svg>
+          <span>恢复演示初始状态</span>
+        </button>
+      </div>
+      <p class="lede">点掉不认同的标签，下划线和编号一起消失、自动重排。</p>
+
+      <section class="card card-tags" aria-labelledby="tags-title">
+        <div class="card-head">
+          <h2 id="tags-title">AI 状况标签</h2>
+          <span class="mini-chip chip-teal">逐字原话核对</span>
+        </div>
+        <ul id="tagList" class="tag-list" aria-label="AI 状况标签，点按可取消"></ul>
+        <p id="tagEmpty" class="empty-note" hidden>标签都取消了，下划线和编号也一起消失。点右上角「恢复演示初始状态」可以重来。</p>
+      </section>
+
+      <section class="card card-words" aria-labelledby="words-title">
+        <div class="card-head">
+          <h2 id="words-title">我的原话</h2>
+          <span class="mini-chip chip-plain">下划线 = 依据</span>
+        </div>
+        <ul id="messageList" class="quote-list" aria-label="我的原话（只读）"></ul>
+      </section>
+
+      <section class="card card-summary" aria-labelledby="summary-title">
+        <div class="card-head">
+          <h2 id="summary-title">状态摘要</h2>
+          <div class="card-head-right">
+            <button id="summaryAutoBtn" class="link-btn" type="button" hidden>恢复自动摘要</button>
+            <span id="summaryState" class="mini-chip chip-pink">可修改</span>
+          </div>
+        </div>
+        <label class="sr-only" for="summaryInput">状态摘要（可编辑草稿）</label>
+        <textarea id="summaryInput" class="summary-input" rows="2" spellcheck="false" autocomplete="off" aria-describedby="summaryHint"></textarea>
+        <p id="summaryHint" class="hint">点掉标签会同步改这一句；手动改过之后，会保留你写的版本。</p>
+      </section>
+
+      <div class="sheet-foot">
+        <span class="foot-note">先预览，你说保存才保存</span>
+        <button id="saveBtn" class="save-btn" type="button">保存</button>
+      </div>
+    </section>
+
+    <div class="howto" aria-label="怎么玩">
+      <span><b>1</b> 先看划线</span>
+      <span><b>2</b> 点标签，编号重排</span>
+      <span><b>3</b> 点「保存」才写入</span>
+    </div>
+  </main>
+
+  <footer class="disclaimer" role="contentinfo">
+    <div class="disc-inner">
+      <p class="disc-main">眠眠手记是个人记录与沟通辅助工具，不提供诊断、治疗或心理咨询；AI 生成内容可能出错，请以原始记录与专业医生意见为准。</p>
+      <p class="disc-meta">
+        <span class="disc-strong">演示数据，非真实用户记录</span>
+        <span>AI 功能需自备 DeepSeek API Key，按量计费</span>
+        <span>如有立即危险请拨 120 / 110，或联系身边可信任的人</span>
+        <span class="disc-pill">参考，不是诊断</span>
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="saveModal" class="modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="saveTitle" aria-describedby="saveDesc saveNote">
+      <div class="modal-check" aria-hidden="true">✓</div>
+      <h3 id="saveTitle">已写入这条记录</h3>
+      <p id="saveDesc" class="modal-sub">（演示数据，不上传）</p>
+      <p id="saveNote" class="modal-note">真实 App 里点保存后，临时话题会<span class="nowrap">自动删除</span>，并回到原来的会话。</p>
+      <button id="saveClose" class="save-btn modal-btn" type="button">知道了</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">这个 Demo 需要启用 JavaScript 才能点掉标签、重排编号。页面本身只在本机运行，不联网、不上传。</div>
+  </noscript>
+
+  <script src="toy-logic.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
