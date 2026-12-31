@@ -1424,3 +1424,12 @@ h1:focus {
   .chat-log { min-height: 100px; padding: 9px 10px; }
   .quick-label { margin-bottom: 4px; }
 }
+
+/* 手机浏览器带地址栏/底栏时，页面视口常常只有 560–620px 高。
+ * 这里优先保证「四句建议」在首屏可见：隐藏重复的小提示（顶部 lede 已说明
+ * 脚本演示），并略收聊天记录区；不改变按钮尺寸与免责条。 */
+@media (max-width: 719px) and (max-height: 640px) {
+  .quick-label { display: none; }
+  .chat-log { min-height: 90px; padding: 8px 10px; }
+  .quick-replies { gap: 4px; }
+}
