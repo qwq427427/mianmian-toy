@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#EFE8D8">
   <meta name="color-scheme" content="light">
-  <title>眠眠手记 · 可核对的状态记录预览</title>
-  <meta name="description" content="点掉不认同的 AI 标签，下划线和编号一起消失、自动重排。眠眠手记 Bilibili Toy 交互演示：合成演示数据，无需注册、无需 API Key、不联网、不上传。">
-  <meta property="og:title" content="眠眠手记 · 可核对的状态记录预览">
-  <meta property="og:description" content="哪个标签你最不认？点掉试试，编号会自己重排。演示数据，非真实用户记录。">
+  <title>眠眠手记 · 聊两句，再把今天记下来</title>
+  <meta name="description" content="先和眠眠猫聊两句，再把今天记下来：点掉不认同的 AI 标签，下划线和编号一起消失、自动重排。眠眠手记 Bilibili Toy 交互演示：聊天与记录均为脚本合成演示，非真实用户记录，无需注册、无需 API Key、不联网、不上传。">
+  <meta property="og:title" content="眠眠手记 · 聊两句，再把今天记下来">
+  <meta property="og:description" content="先和眠眠猫聊两句，再把今天记下来——不认同的标签，点掉试试，编号会自己重排。演示对话与数据均为脚本合成，非真实用户记录。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="toy.css">
@@ -24,73 +24,128 @@
   </header>
 
   <main class="stage">
+    <ol class="steps" id="steps" aria-label="演示流程">
+      <li data-step="1"><b>1</b><span>聊两句</span></li>
+      <li data-step="2"><b>2</b><span>让ta记录</span></li>
+      <li data-step="3"><b>3</b><span>核对标签</span></li>
+      <li data-step="4"><b>4</b><span>保存</span></li>
+    </ol>
+
     <aside class="mascot" aria-hidden="true">
       <picture>
         <source srcset="assets/img/X061.webp" type="image/webp">
         <img src="assets/img/X061.png" alt="" width="250" height="250" decoding="async">
       </picture>
-      <span class="mascot-bubble">点掉不认同的标签试试～</span>
+      <span class="mascot-bubble" id="mascotBubble">先和眠眠猫聊两句试试～</span>
     </aside>
 
-    <section class="sheet" aria-labelledby="page-title">
+    <section class="sheet" aria-labelledby="pageTitle">
       <div class="sheet-top">
         <div class="crumb">
           <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>整理成记录 · 先预览</span>
+          <span id="crumbText">陪聊演示 · 和眠眠猫说两句</span>
         </div>
-        <span class="draft-chip">可编辑草稿</span>
+        <span class="draft-chip" id="sheetChip">脚本演示</span>
       </div>
 
       <div class="title-row">
-        <h1 id="page-title">整理成记录</h1>
-        <button id="resetBtn" class="reset-btn" type="button" aria-label="恢复演示初始状态">
+        <h1 id="pageTitle" tabindex="-1">和眠眠猫聊两句</h1>
+        <button id="restartBtn" class="reset-btn" type="button" aria-label="重新开始演示">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.7-6.4"/><path d="M3 4.5V9h4.5"/></svg>
-          <span>恢复演示初始状态</span>
+          <span>重新开始</span>
+        </button>
+        <button id="resetPreviewBtn" class="reset-btn" type="button" aria-label="恢复这份预览的初始状态" hidden>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.7-6.4"/><path d="M3 4.5V9h4.5"/></svg>
+          <span>恢复这份预览</span>
         </button>
       </div>
-      <p class="lede">点掉不认同的标签，下划线和编号一起消失、自动重排。</p>
+      <p class="lede" id="lede">这是脚本演示，不是真实模型回复。点下面一句试试，看看眠眠猫怎么回。</p>
 
-      <section class="card card-tags" aria-labelledby="tags-title">
-        <div class="card-head">
-          <h2 id="tags-title">AI 状况标签</h2>
-          <span class="mini-chip chip-teal">逐字原话核对</span>
-        </div>
-        <ul id="tagList" class="tag-list" aria-label="AI 状况标签，点按可取消"></ul>
-        <p id="tagEmpty" class="empty-note" hidden>标签都取消了，下划线和编号也一起消失。点右上角「恢复演示初始状态」可以重来。</p>
-      </section>
+      <!-- ============ 聊天 / 临时话题 ============ -->
+      <div id="chatView" class="view">
+        <div class="chat-card">
+          <div class="chat-head">
+            <img class="chat-avatar" src="assets/img/mianmian_avatar.jpg" alt="眠眠猫的头像" width="44" height="44" decoding="async">
+            <div class="chat-who">
+              <strong>眠眠猫</strong>
+              <span id="chatWhoNote">演示对话 · 脚本回复</span>
+            </div>
+          </div>
 
-      <section class="card card-words" aria-labelledby="words-title">
-        <div class="card-head">
-          <h2 id="words-title">我的原话</h2>
-          <span class="mini-chip chip-plain">下划线 = 依据</span>
-        </div>
-        <ul id="messageList" class="quote-list" aria-label="我的原话（只读）"></ul>
-      </section>
+          <div id="chatLog" class="chat-log" role="log" aria-live="off" aria-label="聊天记录" tabindex="-1"></div>
 
-      <section class="card card-summary" aria-labelledby="summary-title">
-        <div class="card-head">
-          <h2 id="summary-title">状态摘要</h2>
-          <div class="card-head-right">
-            <button id="summaryAutoBtn" class="link-btn" type="button" hidden>恢复自动摘要</button>
-            <span id="summaryState" class="mini-chip chip-pink">可修改</span>
+          <div id="normalActions" class="chat-actions">
+            <div class="quick-area" id="quickArea">
+              <p class="quick-label" id="starterLabel">点一句，替你说（演示脚本，不是真实模型回复）</p>
+              <div class="quick-replies" id="starterChips" role="group" aria-label="开场建议"></div>
+            </div>
+            <div class="chat-cta">
+              <button id="recordBtn" class="cta-btn" type="button"><span>让ta帮你记录状态</span><span aria-hidden="true">→</span></button>
+              <p class="cta-note">会新开一个临时话题，不动上面的聊天；聊完先看预览，保存才写入。</p>
+            </div>
+          </div>
+
+          <div id="tempActions" class="chat-actions" hidden>
+            <div class="quick-area" id="tempQuickArea">
+              <p class="quick-label" id="nextLineLabel">点这句，替你说（演示脚本）</p>
+              <button id="nextLineBtn" class="next-line-btn" type="button"></button>
+              <p id="tempDoneNote" class="temp-done-note" hidden>3 句都聊完了，点下面的「整理成记录」，先看预览再保存。</p>
+            </div>
+            <div class="state-bar" role="group" aria-label="记录状态中">
+              <div class="state-bar-top">
+                <span class="state-title"><i class="state-dot" aria-hidden="true"></i>让ta帮你记录状态中</span>
+                <span id="tempProgress" class="state-progress">0 / 3</span>
+                <button id="endTempBtn" class="state-end" type="button">结束</button>
+              </div>
+              <div class="state-bar-bottom">
+                <p id="stateHint" class="state-hint">先看预览，确认后才会存进状态记录。</p>
+                <button id="summarizeBtn" class="summarize-btn" type="button" disabled>整理成记录</button>
+              </div>
+            </div>
           </div>
         </div>
-        <label class="sr-only" for="summaryInput">状态摘要（可编辑草稿）</label>
-        <textarea id="summaryInput" class="summary-input" rows="2" spellcheck="false" autocomplete="off" aria-describedby="summaryHint"></textarea>
-        <p id="summaryHint" class="hint">点掉标签会同步改这一句；手动改过之后，会保留你写的版本。</p>
-      </section>
+      </div>
 
-      <div class="sheet-foot">
-        <span class="foot-note">先预览，你说保存才保存</span>
-        <button id="saveBtn" class="save-btn" type="button">保存</button>
+      <!-- ============ 核对记录（原预览页） ============ -->
+      <div id="previewView" class="view" hidden>
+        <button id="backToTempBtn" class="back-link" type="button">← 回到临时话题（继续聊）</button>
+
+        <section class="card card-tags" aria-labelledby="tags-title">
+          <div class="card-head">
+            <h2 id="tags-title">AI 状况标签</h2>
+            <span class="mini-chip chip-teal">逐字原话核对</span>
+          </div>
+          <ul id="tagList" class="tag-list" aria-label="AI 状况标签，点按可取消"></ul>
+          <p id="tagEmpty" class="empty-note" hidden>标签都取消了，下划线和编号也一起消失。点右上角「恢复这份预览」可以重来。</p>
+        </section>
+
+        <section class="card card-words" aria-labelledby="words-title">
+          <div class="card-head">
+            <h2 id="words-title">我的原话</h2>
+            <span class="mini-chip chip-plain">下划线 = 依据</span>
+          </div>
+          <ul id="messageList" class="quote-list" aria-label="我的原话（只读）"></ul>
+        </section>
+
+        <section class="card card-summary" aria-labelledby="summary-title">
+          <div class="card-head">
+            <h2 id="summary-title">状态摘要</h2>
+            <div class="card-head-right">
+              <button id="summaryAutoBtn" class="link-btn" type="button" hidden>恢复自动摘要</button>
+              <span id="summaryState" class="mini-chip chip-pink">可修改</span>
+            </div>
+          </div>
+          <label class="sr-only" for="summaryInput">状态摘要（可编辑草稿）</label>
+          <textarea id="summaryInput" class="summary-input" rows="2" spellcheck="false" autocomplete="off" aria-describedby="summaryHint"></textarea>
+          <p id="summaryHint" class="hint">点掉标签会同步改这一句；手动改过之后，会保留你写的版本。</p>
+        </section>
+
+        <div class="sheet-foot">
+          <span class="foot-note">先预览，你说保存才保存</span>
+          <button id="saveBtn" class="save-btn" type="button">保存</button>
+        </div>
       </div>
     </section>
-
-    <div class="howto" aria-label="怎么玩">
-      <span><b>1</b> 先看划线</span>
-      <span><b>2</b> 点标签，编号重排</span>
-      <span><b>3</b> 点「保存」才写入</span>
-    </div>
   </main>
 
   <footer class="disclaimer" role="contentinfo">
@@ -98,6 +153,7 @@
       <p class="disc-main">眠眠手记是个人记录与沟通辅助工具，不提供诊断、治疗或心理咨询；AI 生成内容可能出错，请以原始记录与专业医生意见为准。</p>
       <p class="disc-meta">
         <span class="disc-strong">演示数据，非真实用户记录</span>
+        <span>聊天为脚本演示，非真实模型回复</span>
         <span>AI 功能需自备 DeepSeek API Key，按量计费</span>
         <span>如有立即危险请拨 120 / 110，或联系身边可信任的人</span>
         <span class="disc-pill">参考，不是诊断</span>
@@ -106,6 +162,7 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="chatAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <div id="saveModal" class="modal" hidden>
     <div class="modal-backdrop" data-modal-close></div>
@@ -113,17 +170,18 @@
       <div class="modal-check" aria-hidden="true">✓</div>
       <h3 id="saveTitle">已写入这条记录</h3>
       <p id="saveDesc" class="modal-sub">（演示数据，不上传）</p>
-      <p id="saveNote" class="modal-note">真实 App 里点保存后，临时话题会<span class="nowrap">自动删除</span>，并回到原来的会话。</p>
-      <button id="saveClose" class="save-btn modal-btn" type="button">知道了</button>
+      <p id="saveNote" class="modal-note">临时话题已<span class="nowrap">自动删除</span>，已回到原来的聊天。真实 App 里保存后也是这样，原聊天完整保留。</p>
+      <button id="saveClose" class="save-btn modal-btn" type="button">回到原来的聊天</button>
     </div>
   </div>
 
   <noscript>
-    <div class="noscript-note">这个 Demo 需要启用 JavaScript 才能点掉标签、重排编号。页面本身只在本机运行，不联网、不上传。</div>
+    <div class="noscript-note">这个 Demo 需要启用 JavaScript 才能陪聊、整理记录和点掉标签。聊天与记录均为本地脚本演示，不联网、不上传。</div>
   </noscript>
 
   <script src="toy-logic.js"></script>
   <script src="demo-data.js"></script>
+  <script src="chat-scripts.js"></script>
   <script src="demo.js"></script>
 </body>
 </html>

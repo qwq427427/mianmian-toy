@@ -2,9 +2,9 @@
   "name": "mianmian-toy-demo",
   "private": true,
   "version": "1.0.0",
-  "description": "眠眠手记 · Bilibili Toy 交互 Demo（纯静态单页）",
+  "description": "眠眠手记 · 聊两句，再把今天记下来（Bilibili Toy 交互 Demo，纯静态单页）",
   "scripts": {
-    "test": "node --test tests/logic.test.js",
+    "test": "node --test tests/logic.test.js tests/chat.test.js",
     "test:ui": "node tests/ui.test.js"
   },
   "devDependencies": {

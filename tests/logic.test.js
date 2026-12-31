@@ -1,7 +1,7 @@
 'use strict';
 
-// 运行：在 toy-demo 目录执行 `node --test tests/`
-// 覆盖：数据口径（与成片第 4 镜一致）、逐字核对、标签排序/重排、
+// 运行：在 toy-demo 目录执行 `node --test tests/logic.test.js tests/chat.test.js`
+// 覆盖：数据口径（沿用 App 状态记录示例 / 旧成片第 4 镜的同一组合成原话）、逐字核对、标签排序/重排、
 // buildAnnotatedRuns 与 App 对齐的边界（同段多编号、部分重叠跳过、只标第一个不冲突位置）、
 // 摘要联动、以及“无高危词/无真实数据”的演示数据红线。
 
@@ -32,7 +32,7 @@ function underlineNumbers(runs) {
   return runs.filter((r) => r.numbers.length).flatMap((r) => r.numbers);
 }
 
-test('数据：与 90 秒成片第 4 镜一致（原话、标签名、摘要）', () => {
+test('数据：与 App 状态记录示例一致（原话、标签名、摘要；旧 90 秒成片第 4 镜也用过这组）', () => {
   assert.deepEqual(DATA.messages.map((m) => m.text), [
     '这两天有点提不起劲',
     '昨晚醒了好几次，早上有点没力气',
