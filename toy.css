@@ -1408,3 +1408,19 @@ h1:focus {
   .bubble { font-size: 13.5px; }
   .state-end { padding: 0 4px; }
 }
+
+/* 真机浏览器视口较矮（如 360×619 / 360×552）时，收紧顶部和聊天区留白，
+ * 让四句建议尽量在首屏可见；不改变字号、热区与文案。 */
+@media (max-width: 719px) {
+  .masthead { padding-top: 6px; }
+  .stage { margin-top: 2px; }
+  .steps { margin-bottom: 6px; }
+  .sheet { padding-top: 10px; }
+  .sheet-top { padding-bottom: 6px; }
+  .title-row { padding-top: 4px; }
+  .lede { margin: 2px 2px 8px; }
+  .chat-card { padding-top: 9px; padding-bottom: 10px; }
+  .chat-head { margin-bottom: 6px; }
+  .chat-log { min-height: 100px; padding: 9px 10px; }
+  .quick-label { margin-bottom: 4px; }
+}

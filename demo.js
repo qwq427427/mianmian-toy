@@ -551,7 +551,7 @@
       els.sheetChip.textContent = '脚本演示';
       els.sheetChip.className = 'draft-chip chip-script';
       els.pageTitle.textContent = '和眠眠猫聊两句';
-      els.lede.textContent = '这是脚本演示，不是真实模型回复。点下面一句试试，看看眠眠猫怎么回。';
+      els.lede.textContent = '脚本演示，不是真实模型回复。点一句试试。';
       els.mascotBubble.textContent = '先和眠眠猫聊两句试试～';
     }
 

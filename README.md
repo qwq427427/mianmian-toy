@@ -239,7 +239,7 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
 - **大肥鱼 X061**（问号款，与视频开场/旧第 4 镜一致）：原 `public/char/X061.png`（850×850 RGBA，802KB）→ `X061.webp`（420×420，47,174 B，主用）/ `X061.png`（211,648 B，`<picture>` 回退）/ `X061_small.png`（120×120，25,155 B，页头小头像）。原图未改。
 - **眠眠猫头像**：来自 App `app/assets/mianmian_avatar.jpg`（25,995 B）→ 等比缩成 160×160 JPEG q88，`assets/img/mianmian_avatar.jpg`（5,052 B），用于聊天卡头像。原图未改。
 - **字体**：原 `NotoSansSC-VF.ttf`（17.77MB）与 `NotoSerifSC-VF.ttf`（25.13MB）**不直接加载**；用 fontTools 按页面实际用字裁剪并转 woff2：`NotoSansSC-subset.woff2` 104,420 B、`NotoSerifSC-subset.woff2` 23,544 B。用户手动输入的新字会回退到系统中文/衬线字体。许可为 **SIL OFL 1.1**，全文与来源见 `assets/fonts/OFL-*.txt`。
-- **首屏资源**：实测 **12 个本地资源、380,189 字节（约 371.3 KB）**：字体子集 + 压缩图片（含头像）+ HTML/CSS/JS + favicon；无任何 CDN/外链、运行时不发网络请求。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。Netlify 免费站还会由平台额外注入一个第三方徽标 iframe（197×64），不是页面代码/资源。
+- **首屏资源**：实测 **12 个本地资源、380,784 字节（约 371.9 KB）**：字体子集 + 压缩图片（含头像）+ HTML/CSS/JS + favicon；无任何 CDN/外链、运行时不发网络请求。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。Netlify 免费站还会由平台额外注入一个第三方徽标 iframe（197×64），不是页面代码/资源。
 - **浏览器支持**：现代手机浏览器（WebP、CSS 变量、`dvh`、`:focus-visible`）；Android 12 / iOS 15+ 没问题。无 IE 兼容。
 - **无个人数据**：全部演示对话与数据为合成；无真实聊天、病历、姓名、药名、余额、流水、Key。
 
