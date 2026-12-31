@@ -177,7 +177,7 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
   - 源码无 Key、无 fetch/XHR/WebSocket/localStorage/sessionStorage；合规文案齐全。
 - 人工看图复核：初始聊天、回复后、临时话题开场/3 句、预览、保存弹层、保存后回原聊天、360/320 预览、桌面初始/预览；同时修正了两处问题——临时话题的「整理成记录」与预览「保存」曾被底部免责条压住（改为最小幅度滚出），隐藏状态下摘要 textarea 高度算小了约 3px（显示后重新量高）。
 
-> 以上是本地无头浏览器验证。**2.0 公网实测**：见下方「线上地址与实测」。实测时 HONOR/OPPO 未连接 ADB，真机与 B 站内置 WebView 尚未实测。
+> 以上是本地无头浏览器验证。**2.0 公网实测**：见下方「线上地址与实测」。**真机**：HONOR 80（Android 15）与 OPPO PDYM20（Android 12）自带浏览器已跑通完整主流程（真实触摸/点击；见「真机实测」）；**B 站内置 WebView 仍待 Toy 提交/发布后补测**。
 
 ## 线上地址与实测
 
@@ -196,7 +196,22 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
 - **GitHub Pages**：无平台徽标（`has-host-badge` 不生效）；同一套流程与断言通过。
 - 两个地址均无 console 报错/警告、无 4xx/5xx、无第三方请求；图片/字体/头像加载正常。
 - 公网截图：`C:\Users\qwq13\sj_work\_shots\toy\live-2.0-*`（手机/桌面的初始、回复、临时话题、预览、弹层、回聊天）；交付目录 `D:\基米基米基\dist\` 另存 4 张线上截图。
-- 实测时 HONOR/OPPO 未连接 ADB，真机与 B 站内置 WebView 仍未实测。
+- 2.0 另做了真机实测：HONOR 80 与 OPPO PDYM20 自带浏览器完整主流程通过（见下）；B 站内置 WebView 仍待 Toy 提交/发布后补测。
+
+### 真机实测（2026-12-31 晚）
+
+两台手机均通过无线调试（ADB）连接，在系统自带浏览器里实际操作线上 Demo：
+
+| 设备 | 系统 / 屏幕 | 浏览器 / 视口 | 真机结果 |
+|---|---|---|---|
+| HONOR 80（ANN-AN00） | Android 15 / 1080×2400 | 自带浏览器（Chrome 143 / HonorBrowser 1.0.0）；页面视口约 360×619 CSS | 完整主流程通过（真实触摸）；无 console 报错 |
+| OPPO PDYM20 | Android 12 / 1080×2400 | 自带浏览器（com.heytap.browser）；页面视口约 360×563 CSS | 完整主流程通过（ADB 坐标点击） |
+
+- 两台都走完：点「今天有点累」→ 正在输入 / 3 个短气泡 → 让ta帮你记录状态 → 3 句 `0/3 → 3/3` → 整理成记录 → 3 标签/下划线/摘要 → 点掉「不想回消息」→ 摘要缩短、编号保留 1/2 → 保存弹层 → 关闭后原聊天保留 + 「✓ 已记入状态记录（演示）· 临时话题已自动删除」。
+- **真机上发现并修复**：手机浏览器带地址栏/底栏后，视口高度只有 560–620px，原先首屏只剩欢迎语和底部常驻免责条，四句建议要滚动才出现。已做两级处理（仅手机断点/矮视口）：收紧顶部与聊天区留白、把普通陪聊 lede 缩短为一行；`max-height: 640px` 时隐藏重复的小提示「点一句，替你说…」（顶部 lede 已说明脚本演示）并收紧快捷句间距。修复后本地 360×619（带 Netlify 徽标模拟）与 360×563（无徽标）首屏可完整显示四句建议；HONOR/OPPO 的完整流程在收紧前已通过，最终版矮视口规则由本地与公网测试覆盖。
+- **HONOR 的深色模式**：HONOR 80 处于深色模式（`prefers-color-scheme: dark` 为 true），自带浏览器把页面反色成深色；内容可读、可操作、无遮挡。页面本身仍是浅色设计，不是自带深色主题。
+- **B 站内置 WebView 未验证**：B 站 App 不接收外部 http(s) 的普通 VIEW；其 `InstantEventWebActivity` 只允许 `n.bilibili.com` 等官方域，打开外部链接显示「网页无法打开 / ERR_HTTP_RESPONSE_CODE_FAILURE」及非官方域名提醒。它不代表 Toy 审核通过后的 WebView 路径；Toy 发布后再补测。
+- 真机截图/日志：`C:\Users\qwq13\sj_work\_shots\toy\device-honor-*.png`、`device-oppo-*.png`、`device-honor-report.json`。
 
 ## 部署到 GitHub Pages（无需命令行，保留给以后重做/换账号参考）
 
@@ -239,7 +254,7 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
 - **大肥鱼 X061**（问号款，与视频开场/旧第 4 镜一致）：原 `public/char/X061.png`（850×850 RGBA，802KB）→ `X061.webp`（420×420，47,174 B，主用）/ `X061.png`（211,648 B，`<picture>` 回退）/ `X061_small.png`（120×120，25,155 B，页头小头像）。原图未改。
 - **眠眠猫头像**：来自 App `app/assets/mianmian_avatar.jpg`（25,995 B）→ 等比缩成 160×160 JPEG q88，`assets/img/mianmian_avatar.jpg`（5,052 B），用于聊天卡头像。原图未改。
 - **字体**：原 `NotoSansSC-VF.ttf`（17.77MB）与 `NotoSerifSC-VF.ttf`（25.13MB）**不直接加载**；用 fontTools 按页面实际用字裁剪并转 woff2：`NotoSansSC-subset.woff2` 104,420 B、`NotoSerifSC-subset.woff2` 23,544 B。用户手动输入的新字会回退到系统中文/衬线字体。许可为 **SIL OFL 1.1**，全文与来源见 `assets/fonts/OFL-*.txt`。
-- **首屏资源**：实测 **12 个本地资源、380,784 字节（约 371.9 KB）**：字体子集 + 压缩图片（含头像）+ HTML/CSS/JS + favicon；无任何 CDN/外链、运行时不发网络请求。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。Netlify 免费站还会由平台额外注入一个第三方徽标 iframe（197×64），不是页面代码/资源。
+- **首屏资源**：实测 **12 个本地资源、381,238 字节（约 372.3 KB）**：字体子集 + 压缩图片（含头像）+ HTML/CSS/JS + favicon；无任何 CDN/外链、运行时不发网络请求。相比直接搬原始素材（字体 43MB + 图 2.7MB）轻很多。Netlify 免费站还会由平台额外注入一个第三方徽标 iframe（197×64），不是页面代码/资源。
 - **浏览器支持**：现代手机浏览器（WebP、CSS 变量、`dvh`、`:focus-visible`）；Android 12 / iOS 15+ 没问题。无 IE 兼容。
 - **无个人数据**：全部演示对话与数据为合成；无真实聊天、病历、姓名、药名、余额、流水、Key。
 
@@ -258,4 +273,4 @@ npm run test:ui                  # 等价于 node tests/ui.test.js
 1. **B 站 Toy 提交**：用 `B站Toy-提交文案.md` 里的新名称/钩子/简介（体验链接已填好），在创作中心提交。
 2. **重跑 90 秒视频**：按 `视频重跑对齐-90秒.md` 的分镜/台词/字幕录；视频简介与评论区置顶补 https://mianmian-toy.netlify.app/ 与新钩子。
 3. 可选：做一张符合 B 站 Toy 封面尺寸的封面图（用 01/15 截图作底图）。
-4. 真机 HONOR/OPPO 与 B 站内置 WebView 实测待 ADB 连接；下一版可考虑关系顶栏、表情包气泡、记录本/复诊摘要。
+4. HONOR/OPPO 自带浏览器已实测（真机完整主流程）；B 站内置 WebView 待 Toy 提交/发布后补测。下一版可考虑关系顶栏、表情包气泡、记录本/复诊摘要。
